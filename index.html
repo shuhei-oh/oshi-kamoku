@@ -444,7 +444,7 @@ function shareBlock(text, url) {
     <h3>シェア用の画像</h3>
     <div class="shotbox"><span id="shotWait">画像を準備しています…</span><img id="shot" alt="結果の画像：フクロウ先生と推し科目、ひとことコメント" hidden></div>
     <p class="small" style="margin-top:10px">${url === BASE ? 'この画像は「画像を保存」してからポストに添付してください。' : '「Xでポストする」を押すと、この画像がリンクカードとして自動で表示されます。'}</p>
-    <div class="row"><a class="btn x" href="${esc(u.href)}" target="_blank" rel="noopener">${XICON}Xでポストする</a><button class="btn go" id="shareImg" hidden>画像つきでシェア</button><a class="btn" id="saveImg" download="oshi-kamoku.png" hidden>画像を保存</a></div>
+    <div class="row"><a class="btn x" href="${esc(u.href)}" target="_blank" rel="noopener">${XICON}Xでポストする</a><a class="btn" id="saveImg" download="oshi-kamoku.png" hidden>画像を保存</a></div>
     <div class="row"><button class="btn" id="copy">文章をコピー</button><button class="btn" id="again">もう一度あそぶ</button></div>
   </div>`;
 }
@@ -476,12 +476,6 @@ async function buildShot(a, customName) {
     $('shot').src = url; $('shot').hidden = false; $('shotWait').textContent = '';
     const save = $('saveImg');
     save.href = url; save.download = blob.type === 'image/jpeg' ? 'oshi-kamoku.jpg' : 'oshi-kamoku.png'; save.hidden = false;
-    const file = new File([blob], save.download, { type: blob.type });
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      const b = $('shareImg');
-      b.hidden = false;
-      b.onclick = () => navigator.share({ files: [file], text: shareText + '\n' + shareUrl }).catch(() => {});
-    }
   } catch (e) {
     if (seq === shotSeq && $('shotWait')) $('shotWait').textContent = '画像を準備できませんでした。';
   }
