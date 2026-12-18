@@ -31,7 +31,7 @@ Q: [
 ['cash','それ自体が「お金」（現金や預金）ですか？','s'],
 ['wallet','財布や金庫の中にあるイメージですか？','s'],
 ['bank','銀行とのやりとりに関係しますか？','s'],
-['tangible','形があって手で触れる「モノ」に関係しますか？','j'],
+['tangible','その科目が表すのは、形があって手で触れる「モノ」ですか？（例：建物、商品）','j'],
 ['inventory','在庫（棚卸資産）に関係しますか？','s'],
 ['mfg','製造業ならではの科目ですか？','s'],
 ['unfinished','「まだ完成していない、途中のもの」に関係しますか？','s'],
@@ -373,11 +373,11 @@ A: [
 ['契約資産','@CA ~receivable partner listed rare','収益認識基準で登場。請求権が無条件になる前の「対価への権利」。'],
 ['有価証券','@CA fin ~shareholder ~listed','売買目的なら期末に時価評価して、差額は損益へ。'],
 ['暗号資産','@CA fin it rare','期末は時価評価が原則。一定の要件を満たすと時価評価しない例外も。'],
-['商品','@CA inventory tangible partner taxable ~boki3 big ~audit','仕入れてそのまま売るもの。期末棚卸の数え漏れは税務調査の定番ポイント。','繰越商品'],
-['製品','@CA inventory tangible partner mfg','自社で作った完成品。商品との違いは「自分で作ったかどうか」。'],
-['半製品','@CA inventory tangible mfg unfinished rare','途中段階でもそのまま売れるもの。仕掛品との微妙な違いがマニア心をくすぐります。'],
-['仕掛品','@CA inventory mfg unfinished cogs ~tangible','作りかけの製品。ソフトウェア開発や受託業務でも登場します。'],
-['原材料','@CA inventory tangible mfg cogs','製造の出発点。使った分は材料費として製造原価へ。'],
+['商品','@CA inventory cogs accrual ~tangible ~partner taxable boki3 ~big ~audit ~common','仕入れてそのまま売るもの。期末棚卸の数え漏れは税務調査の定番ポイント。','繰越商品'],
+['製品','@CA inventory tangible partner mfg ~cogs ~accrual ~big','自社で作った完成品。商品との違いは「自分で作ったかどうか」。'],
+['半製品','@CA inventory tangible mfg unfinished rare ~cogs','途中段階でもそのまま売れるもの。仕掛品との微妙な違いがマニア心をくすぐります。'],
+['仕掛品','@CA inventory mfg unfinished cogs ~tangible ~accrual','作りかけの製品。ソフトウェア開発や受託業務でも登場します。'],
+['原材料','@CA inventory tangible mfg cogs ~accrual','製造の出発点。使った分は材料費として製造原価へ。'],
 ['貯蔵品','@CA inventory consumable stamp accrual boki3 ~tangible','期末に使い残した切手や収入印紙の行き先。'],
 ['未着品','@CA inventory tangible partner move rare','まだ手元に届いていない輸送中の商品。貨物代表証券が絡む簿記マニア向け科目。'],
 ['積送品','@CA inventory tangible partner move rare','委託販売で預けている商品。昔の簿記2級の思い出がよみがえる科目。'],
@@ -485,7 +485,7 @@ A: [
 ['社債','@FL payable loan interest corp ~listed fin','会社が発行する債券。中小企業なら少人数私募債という選択肢も。'],
 ['転換社債型新株予約権付社債','@FL payable loan interest fin shareholder corp listed rare','株に変身できる社債。科目名の長さは最長クラス。'],
 ['リース債務','bs liab ~cur fixed rent payable ~listed','ファイナンス・リースの支払義務。リース資産とペアで登場。'],
-['退職給付引当金','@FL allowance estimate retire people ~listed big','退職金の将来の支払いに備える見積り。税務上は損金になりません。'],
+['退職給付引当金','@FL allowance estimate retire people ~listed big ~accrual','退職金の将来の支払いに備える見積り。税務上は損金になりません。'],
 ['退職給付に係る負債','@FL retire people estimate consol listed','連結決算だけで出てくる名前。個別決算では退職給付引当金。'],
 ['役員退職慰労引当金','@FL allowance estimate retire officer people corp rare','社長の退職金への備え。適正額は功績倍率法で考えるのが定番。'],
 ['修繕引当金','@FL allowance estimate repair rare','定期的な大規模修繕に備える引当金。'],
@@ -543,8 +543,8 @@ A: [
 ['家事消費等','@RV sole partner rare','個人事業主が売り物を自分で使ったら、売上として計上します。','家事消費'],
 
 /* ── 原価 ── */
-['仕入高','exp cogs partner taxable boki3 common big monthly ~inventory','売上原価の主役。期首と期末の棚卸を加減して原価に変身。','仕入'],
-['売上原価','exp cogs partner big ~inventory ~boki3','仕入高と棚卸から導かれる、粗利の相方。'],
+['仕入高','exp cogs partner taxable boki3 common big monthly ~inventory ~accrual','売上原価の主役。期首と期末の棚卸を加減して原価に変身。','仕入'],
+['売上原価','exp cogs partner big ~inventory ~boki3 ~accrual','仕入高と棚卸から導かれる、粗利の相方。'],
 ['期末商品棚卸高','~exp cogs inventory accrual ~boki3','決算の棚卸で、仕入高から差し引かれる在庫の金額。'],
 ['材料費','exp cogs mfg taxable','製造原価の三要素のひとつ。'],
 ['労務費','exp cogs mfg people withhold','工場で働く人の給料。製造原価の三要素のひとつ。'],
@@ -637,7 +637,7 @@ A: [
 ['前期損益修正損','@EX rare','過去の誤りの修正。遡及修正の基準ができて、上場企業ではほぼ見かけなくなりました。'],
 
 /* ── 税金・連結 ── */
-['法人税、住民税及び事業税','exp tax gov corp boki3 common big limit','利益にかかる税金たち。法人税と住民税は損金にならず、事業税は納めた期の損金に。','法人税等'],
+['法人税、住民税及び事業税','exp tax gov corp boki3 common big limit accrual','利益にかかる税金たち。法人税と住民税は損金にならず、事業税は納めた期の損金に。','法人税等'],
 ['法人税等調整額','~exp ~rev tax tax_effect estimate corp listed','税効果会計の調整役。プラスにもマイナスにもなります。'],
 ['非支配株主に帰属する当期純利益','consol listed shareholder rare','連結P/Lで子会社の少数株主の取り分を差し引く、最長クラスの科目名。']
 ]
